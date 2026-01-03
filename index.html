@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#ffd6e8; --bg2:#fbefff;
+  --card:rgba(255,255,255,.35);
+  --text:#555; --accent:#ff4f8b;
+}
+body.dark{
+  --bg1:#0f1020; --bg2:#1b1c3a;
+  --card:rgba(30,30,60,.55);
+  --text:#e7e7ff; --accent:#ff9ecf;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:.5s;
+}
+
+.card{
+  width:340px;
+  padding:30px 24px;
+  text-align:center;
+  background:var(--card);
+  backdrop-filter:blur(16px);
+  border-radius:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+  animation:fadeIn 1.4s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.title{
+  font-size:20px;
+  color:var(--accent);
+  min-height:32px;
+}
+
+.text{
+  margin-top:10px;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--text);
+  opacity:0;
+  transform:translateY(10px);
+  transition:.6s;
+}
+.text.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.controls{
+  margin-top:18px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,#ff5fa2,#ff8fcf);
+  box-shadow:0 10px 25px rgba(255,95,162,.45);
+  transition:.25s;
+}
+button.ghost{
+  background:transparent;
+  color:var(--accent);
+  box-shadow:none;
+  border:1px solid rgba(255,79,139,.4);
+}
+button:hover{transform:scale(1.05)}
+
+.heart{
+  position:absolute;
+  color:rgba(255,80,150,.7);
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(.7);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="title" id="typing"></div>
+
+  <div class="text" id="s1">
+    ဒီ page လေးက ကိုကို့ဘဝရဲ့ ပထမဆုံး ဖန်တီးဖူးတဲ့ web page လေးပါ အဲ့တာကြောင့်ပထမဆုံးတွေကြိုက်တဲ့ကလေးမလေးအတွက် ရည်ရွယ်ထားတာရယ် 🌸
+  </div>
+  <div class="text" id="s2">
+    သဲသဲလေးရဲ့ နေ့ရက်တိုင်းကိုအတူတူခေါ်သွားပေးပါ
+  </div>
+  <div class="text" id="s3">
+    ဒီလိုပဲ ကိုကို့ ကောင်မလေးက ကိုကို့ဆီအမြဲရှိနေပေးပါ 💕
+  </div>
+  <div class="text" id="final">
+  သီချင်းလေးကိုနားထောင်ရင်း  ဒီစာလေးကို ဖတ်ပြီး ကိုကို့ ကိုထားခဲ့မဲ့အတွေးတွေကို ဖယ်ရှားပေးပါ ကလေးမလေးက ကျွန်တော့်ဘဝအတွက် အလိုအပ်ဆုံး မရှိမဖြစ်လေးမို့ထွက်သွားဖို့ကလွဲပြီး ဘယ်လိုစိတ်ဆိုးရမလဲ ဘယ်လိုစိတ်ကောက်ရမလဲပဲတွေးပါနော် အမြဲတမ်းရှိနေစေချင်တာမို့လို့ သီချင်းလေးထဲကလိုပဲ "ကိုအားဖြည့်လို့ပေးပါမယ် ထွက်သွားဖို့ အစီစဉ်ကို အမြဲတမ်းမတွေးပါနဲ့တော့လားကွယ်"
+  </div>
+
+  <div class="controls">
+    <button id="nextBtn" onclick="nextStep()"> Next step 💗</button>
+    <button class="ghost" onclick="toggleMusic()">🎵 Music</button>
+    <button class="ghost" onclick="toggleTheme()">🌙 Mode</button>
+  </div>
+</div>
+
+<audio id="bgm" preload="auto" playsinline>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// typing title
+const titleText="စိတ်ခနခနဆိုးတက်တဲ့ကောင်မလေးအတွက်💕";
+let t=0;
+(function type(){
+  if(t<titleText.length){
+    document.getElementById("typing").innerHTML+=titleText[t++];
+    setTimeout(type,120);
+  }
+})();
+
+// story steps
+let step=0;
+function show(id){
+  document.getElementById(id).classList.add("show");
+}
+
+function nextStep(){
+  step++;
+  if(step===1) show("s1");
+  if(step===2){
+    show("s2");
+    if(!musicOn){ bgm.play(); musicOn=true; }
+  }
+  if(step===3){
+    show("s3");
+    heartBurst();
+  }
+  if(step===4){
+    show("final");
+    document.getElementById("nextBtn").innerText="ပြန်ကြည့်ပါ 💗";
+  }
+  if(step>4) step=0;
+}
+
+// hearts
+function heartBurst(){
+  let c=0;
+  const i=setInterval(()=>{
+    c++;
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*16+14+"px";
+    h.style.animationDuration=Math.random()*3+3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+    if(c>15) clearInterval(i);
+  },180);
+}
+
+// music toggle
+const bgm=document.getElementById("bgm");
+let musicOn=false;
+function toggleMusic(){
+  musicOn ? bgm.pause() : bgm.play();
+  musicOn=!musicOn;
+}
+
+// theme toggle
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
